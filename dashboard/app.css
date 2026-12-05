@@ -1,0 +1,72 @@
+:root{
+  --bg:#0b1220; --panel:#111a2e; --panel2:#0e1626; --line:#22304d;
+  --ink:#e8eef7; --muted:#93a3bd; --faint:#6b7d9c;
+  --teal:#2dd4bf; --amber:#f5a623; --red:#f26d6d; --green:#5ec98a;
+  --row:#0e1626; --row2:#101b31;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:28px 32px 18px;border-bottom:3px solid var(--teal)}
+h1{margin:0;font-size:34px;letter-spacing:.14em;color:var(--teal)}
+.sub{margin:6px 0 0;color:var(--muted);max-width:640px}
+.meta{text-align:right;color:var(--muted);font-size:13px;line-height:1.7}
+.meta b{color:var(--ink);font-size:16px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;padding:14px 32px;background:var(--panel2)}
+.chip{border:1px solid var(--line);border-radius:20px;padding:4px 12px;
+  font-size:12.5px;color:var(--muted)}
+.chip b{color:var(--amber)}
+.chip.ok b{color:var(--green)}
+.model{margin:16px 32px 0;padding:14px 18px;background:var(--panel);
+  border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px}
+.model h2{margin:0 0 6px;font-size:15px;letter-spacing:.06em}
+.model p{margin:4px 0;color:var(--muted);font-size:13.5px}
+.model code{color:var(--teal);font-size:12.5px}
+.model table{border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.model th,.model td{border:1px solid var(--line);padding:3px 8px;text-align:left}
+.model th{color:var(--muted);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  padding:16px 32px 4px}
+.controls label{color:var(--muted);font-size:13px}
+.controls input,.controls select{background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:14px}
+.controls input{min-width:220px}
+.count{margin-left:auto;color:var(--faint);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;
+  padding:12px 32px 24px;align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:8px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:nth-child(even){background:var(--row2)}
+tbody tr:hover{background:#16233d}
+tbody tr.sel{background:#1a2c4e;box-shadow:inset 3px 0 0 var(--teal)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.rank{color:var(--faint);font-weight:700}
+.name{font-weight:700}
+.cat{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:11px;color:#0b1220;background:var(--amber);
+  border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:700}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:4px;
+  padding:0 6px;font-size:12px;color:var(--muted);margin-right:4px}
+.up{color:var(--green)} .down{color:var(--red)}
+.oddsbar{height:6px;background:#22304d;border-radius:3px;margin-top:4px;min-width:70px}
+.oddsbar i{display:block;height:6px;background:var(--teal);border-radius:3px}
+#detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:18px 20px;position:sticky;top:12px}
+#detail h2{margin:0;font-size:22px}
+#detail .dl{color:var(--muted);font-size:13px;margin:4px 0 10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:10px 0;
+  font-size:13.5px}
+.kv div span{display:block;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.kv b{font-variant-numeric:tabular-nums}
+#detail h3{margin:16px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+#detail ol{margin:0;padding-left:20px}
+#detail li{margin:8px 0;font-size:13.5px;color:#d5deec}
+.verdict{background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:10px 12px;font-size:13.5px;color:var(--muted)}
+footer{padding:8px 32px 28px;color:var(--faint);font-size:12.5px}
+footer .fine{color:var(--faint)}
+@media (max-width:1100px){main{grid-template-columns:1fr}#detail{position:static}}

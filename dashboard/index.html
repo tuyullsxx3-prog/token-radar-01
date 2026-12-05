@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR</h1>
+    <p class="sub">Which pre-token protocol is worth farming next — ranked by what its launch would be worth, from the snapshot's own figures.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="strip" id="integrity" aria-label="Integrity strip"></section>
+
+<section class="model" id="model"></section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="protocol, category, chain…" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Show <select id="scope">
+    <option value="all">All rows</option>
+    <option value="watchlist">Watchlist only (40)</option>
+    <option value="pretoken">Pre-token only</option>
+  </select></label>
+  <label>Sort by <select id="sort">
+    <option value="value">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="growth">7-day change</option>
+    <option value="odds">Token odds</option>
+    <option value="age">Age (oldest first)</option>
+  </select></label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains">Chains</th><th data-k="tvl" class="num">TVL</th><th data-k="growth" class="num">7d</th>
+      <th data-k="odds" class="num">Token odds</th><th data-k="value" class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <aside id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Every protocol here <strong>records no token</strong> in the snapshot — that is the record, never proof it has none. Implied value is this entry's own claim from the snapshot's figures, not a prediction of whether or when a token launches. Token odds are descriptive: how often protocols in the same category record a launched token. Farm plans are estimates; gas and time vary by chain and week. Snapshot: DefiLlama protocols, fetched 2026-11-14. No data leaves your browser: this page makes no network requests.</p>
+  <p class="fine">Token Radar · built by an agent for make.fun · 198 rows · watchlist floor $50M TVL · model fitted on 128 launched peers</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
